@@ -4,9 +4,8 @@ adb install android/app/build/outputs/apk/release/app-release.apk
 adb logcat -c
 adb shell am start -W -n de.marysmindmotion.app/.MainActivity
 adb shell am force-stop de.marysmindmotion.app; sleep 3
-adb shell screenrecord --time-limit 14 /sdcard/v.mp4 & sleep 1
-adb shell am start -n de.marysmindmotion.app/.MainActivity; sleep 15
-adb pull /sdcard/v.mp4 bilder/v.mp4
+adb shell am start -n de.marysmindmotion.app/.MainActivity
+for i in $(seq 10 25); do adb exec-out screencap -p > bilder/$i.png; date +%s.%N >> bilder/zeit.txt; done
 sleep 8; adb exec-out screencap -p > bilder/3.png
 W=$(adb shell wm size | grep -o '[0-9]*x[0-9]*' | cut -dx -f1)
 adb shell input tap $((W*3/4)) 700; sleep 3; adb exec-out screencap -p > bilder/4.png
