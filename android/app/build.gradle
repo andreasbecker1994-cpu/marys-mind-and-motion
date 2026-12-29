@@ -1,0 +1,18 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'de.marysmindmotion.app'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'de.marysmindmotion.app'
+        minSdk 29
+        targetSdk 34
+        versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger())
+        versionName "1.${versionCode}"
+    }
+    // Fester Testschlüssel, damit sich Updates über die alte Fassung installieren lassen und die Daten bleiben
+    signingConfigs { test { storeFile file('test.keystore'); storePassword 'android'; keyAlias 'test'; keyPassword 'android' } }
+    buildTypes { release { signingConfig signingConfigs.test; minifyEnabled false } }
+    sourceSets { main { assets.srcDirs = ['../../web'] } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    lint { checkReleaseBuilds false }
+}
