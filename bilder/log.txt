@@ -1,0 +1,72 @@
+Current WebView Update Service state
+  Current WebView package (name, version): (com.google.android.webview, 124.0.6367.219)
+  Minimum targetSdkVersion: 33
+  Minimum WebView version code: 636771938
+  Number of relros started: 1
+  Number of relros finished: 1
+  WebView package dirty: false
+  Any WebView package installed: true
+  Preferred WebView package (name, version): (com.google.android.webview, 124.0.6367.219)
+  WebView packages:
+    Valid package com.google.android.webview (versionName: 124.0.6367.219, versionCode: 636771938, targetSdkVersion: 34) is  installed/enabled for all users
+    com.google.android.webview.beta is NOT installed.
+12-29 22:12:13.202  1593  2801 W chromium: [1229/221212.902453:WARNING:url_request_context_config.cc(716)] Unrecognized Cronet experimental option "enable_telemetry" with params "false
+12-29 22:12:13.202  1593  2801 W chromium: 
+12-29 22:12:14.163  1510  1538 W ogle.android.as: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~G-kkeMp7KOk-i_p0J8vd-w==/de.marysmindmotion.app-DfZppYynX0We71qCKHd_zA==/base.apk' with 1 weak references
+12-29 22:12:14.397  1084  1084 D CarrierSvcBindHelper: onPackageModified: de.marysmindmotion.app
+12-29 22:12:14.437  1084  1316 D ImsResolver: maybeAddedImsService, packageName: de.marysmindmotion.app
+12-29 22:12:14.468  1252  1291 D PackageUpdatedTask: Package updated: mOp=UPDATE packages=[de.marysmindmotion.app]
+12-29 22:12:14.637   560  1808 W WindowManager: Exception thrown during dispatchAppVisibility Window{49f8107 u0 de.marysmindmotion.app/de.marysmindmotion.app.MainActivity EXITING}
+12-29 22:12:14.919   560   600 I ActivityManager: Start proc 2937:com.google.android.webview:webview_apk/u0a151 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+12-29 22:12:15.411   560  2100 V SplashScreenExceptionList: SplashScreen checking exception for package de.marysmindmotion.app (target sdk:34) -> false
+12-29 22:12:15.415   560  2100 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=de.marysmindmotion.app/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-29 22:12:15.493  1593  2858 W earchbox:search: Long monitor contention with owner ThreadPoolForeg (2800) at void org.chromium.net.X509Util.ensureInitialized()(PG:7) waiters=0 in void org.chromium.net.X509Util.ensureInitialized() for 1.104s
+12-29 22:12:15.686   560  1012 D CoreBackPreview: Window{29164e2 u0 Splash Screen de.marysmindmotion.app}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@6d130cf, mPriority=0, mIsAnimationCallback=false}
+12-29 22:12:16.065   560  1012 I AppsFilter: interaction: PackageSetting{88afa87 com.android.microdroid.empty_payload/10194} -> PackageSetting{4407b78 de.marysmindmotion.app/10209} BLOCKED
+12-29 22:12:16.940  1252  1252 I TopTaskTracker: onTaskMovedToFront: (moved taskInfo to front) taskId=9, baseIntent=Intent { flg=0x10000000 cmp=de.marysmindmotion.app/.MainActivity }
+12-29 22:12:16.963   560   587 V WindowManager:         {WCT{RemoteToken{f3147e4 Task{922f083 #9 type=standard A=10209:de.marysmindmotion.app}}} m=OPEN f=NONE leash=Surface(name=Task=9)/@0x42dc0aa sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1},
+12-29 22:12:16.963   560   888 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package de.marysmindmotion.app isStopped false
+12-29 22:12:17.513   560   600 I ActivityManager: Start proc 2955:de.marysmindmotion.app/u0a209 for next-top-activity {de.marysmindmotion.app/de.marysmindmotion.app.MainActivity}
+12-29 22:12:17.531  2524  2545 W id.gms.unstable: Verification of org.chromium.net.ExperimentalBidirectionalStream org.chromium.net.impl.CronetUrlRequestContext.a(java.lang.String, org.chromium.net.BidirectionalStream$Callback, java.util.concurrent.Executor, java.lang.String, java.util.List, int, boolean, java.util.Collection, boolean, int, boolean, int, long) took 272.005ms (235.29 bytecodes/s) (4680B approximate peak alloc)
+12-29 22:12:18.556  2955  2955 D nativeloader: Configuring clns-7 for other apk /data/app/~~G-kkeMp7KOk-i_p0J8vd-w==/de.marysmindmotion.app-DfZppYynX0We71qCKHd_zA==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~G-kkeMp7KOk-i_p0J8vd-w==/de.marysmindmotion.app-DfZppYynX0We71qCKHd_zA==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/de.marysmindmotion.app
+12-29 22:12:18.571  1084  1084 D CarrierSvcBindHelper: onHandleForceStop: [de.marysmindmotion.app]
+12-29 22:12:18.639  1593  2800 W earchbox:search: Long monitor contention with owner ThreadPoolForeg (2858) at org.chromium.net.AndroidCertVerifyResult org.chromium.net.X509Util.verifyServerCertificates(byte[][], java.lang.String, java.lang.String)(PG:184) waiters=0 in void org.chromium.net.X509Util.ensureInitialized() for 3.080s
+12-29 22:12:19.900   560   674 W JobServiceContext: Sending onNetworkChanged for a job that isn't started. JobStatus{ab1c8c0 #u0a151/83 com.google.android.webview/org.chromium.android_webview.services.AwVariationsSeedFetcher u=0 s=10151 NET CHARGING READY}
+12-29 22:12:19.900   560   674 W JobServiceContext: Sending onNetworkChanged for a job that isn't started. JobStatus{4dae672 #u0a151/110 com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService u=0 s=10151 NET READY}
+12-29 22:12:20.152   560   886 W JobServiceContext: Sending onNetworkChanged for a job that isn't started. JobStatus{ab1c8c0 #u0a151/83 com.google.android.webview/org.chromium.android_webview.services.AwVariationsSeedFetcher u=0 s=10151 NET CHARGING READY}
+12-29 22:12:20.152   560   886 W JobServiceContext: Sending onNetworkChanged for a job that isn't started. JobStatus{4dae672 #u0a151/110 com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService u=0 s=10151 NET READY}
+12-29 22:12:20.473  2955  2955 D nativeloader: Load /system/lib64/libwebviewchromium_plat_support.so using ns clns-9 from class loader (caller=/data/app/~~Q0U1t1U0P9iuxJdnX6lhsQ==/com.google.android.webview-xugdMD5zAxOL-ISRmhWwAQ==/WebViewGoogle.apk): ok
+12-29 22:12:20.526  2955  2997 E chromium: [1229/221220.526088:ERROR:variations_seed_loader.cc(37)] Seed missing signature.
+12-29 22:12:20.526  2955  2997 I cr_VariationsUtils: Failed reading seed file "/data/user/0/de.marysmindmotion.app/app_webview/variations_seed_new"
+12-29 22:12:20.526  2955  2997 I chromium: [1229/221220.526483:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-29 22:12:20.526  2955  2997 I cr_VariationsUtils: Failed reading seed file "/data/user/0/de.marysmindmotion.app/app_webview/variations_seed"
+12-29 22:12:21.104  2955  3003 W chromium: [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+12-29 22:12:21.157   560   600 I ActivityManager: Start proc 3011:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {de.marysmindmotion.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-29 22:12:21.513   560   674 W JobServiceContext: Sending onNetworkChanged for a job that isn't started. JobStatus{4dae672 #u0a151/110 com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService u=0 s=10151 NET READY}
+12-29 22:12:21.561  3011  3011 I cr_WebViewApkApp: Launched version=124.0.6367.219 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-29 22:12:22.107  2937  2984 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-636771938:56)
+12-29 22:12:22.294   560  1297 D CoreBackPreview: Window{591d7f4 u0 de.marysmindmotion.app/de.marysmindmotion.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ee3230c, mPriority=0, mIsAnimationCallback=false}
+12-29 22:12:23.540   560   587 I ActivityTaskManager: Displayed de.marysmindmotion.app/.MainActivity for user 0: +9s287ms
+12-29 22:12:23.667  3011  3085 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+12-29 22:12:23.668  3011  3085 W chromium: [WARNING:runtime_features.cc(730)] AttributionReportingCrossAppWeb cannot be enabled in this configuration. Use --enable-features=ConversionMeasurement,AttributionReportingCrossAppWeb in addition.
+12-29 22:12:23.891   560  1794 D CoreBackPreview: Window{29164e2 u0 Splash Screen de.marysmindmotion.app EXITING}: Setting back callback null
+12-29 22:12:23.891   560   668 W InputManager-JNI: Input channel object '29164e2 Splash Screen de.marysmindmotion.app (client)' was disposed without first being removed with the input manager!
+12-29 22:12:24.383   560   703 I ImeTracker: de.marysmindmotion.app:6879ba1d: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-29 22:12:24.402   560   703 I ImeTracker: de.marysmindmotion.app:6879ba1d: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-29 22:12:24.794  1369  1369 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=de.marysmindmotion.app, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-29 22:12:24.815   560  2100 W PackageConfigPersister: App-specific configuration not found for packageName: de.marysmindmotion.app and userId: 0
+12-29 22:12:25.158  3045  3134 D nativeloader: Load /data/app/~~CkCOwIiDiKSUIoXRcoifQA==/com.android.chrome-xYgUVdmavRDMv4ljQBVMKg==/Chrome.apk!/lib/x86_64/libchromium_android_linker.so using ns clns-8 from class loader (caller=/data/app/~~CkCOwIiDiKSUIoXRcoifQA==/com.android.chrome-xYgUVdmavRDMv4ljQBVMKg==/Chrome.apk): ok
+12-29 22:12:25.240  1252  1259 W s.nexuslauncher: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~G-kkeMp7KOk-i_p0J8vd-w==/de.marysmindmotion.app-DfZppYynX0We71qCKHd_zA==/base.apk' with 1 weak references
+12-29 22:12:33.591  1593  3265 W chromium: [1229/221233.591640:WARNING:url_request_context_config.cc(716)] Unrecognized Cronet experimental option "enable_telemetry" with params "false
+12-29 22:12:33.591  1593  3265 W chromium: 
+12-29 22:12:39.397  1217  3053 I FontLog : Package de.marysmindmotion.app has no metadata [CONTEXT service_id=132 ]
+12-29 22:12:39.712  1627  3329 I Blockstore: [DataStoreImpl] Clearing Blockstore Data for package de.marysmindmotion.app [CONTEXT service_id=258 ]
+12-29 22:12:41.501   940   958 W ndroid.systemui: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~G-kkeMp7KOk-i_p0J8vd-w==/de.marysmindmotion.app-DfZppYynX0We71qCKHd_zA==/base.apk' with 4 weak references
+12-29 22:12:46.418  1627  1633 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~G-kkeMp7KOk-i_p0J8vd-w==/de.marysmindmotion.app-DfZppYynX0We71qCKHd_zA==/base.apk' with 1 weak references
+12-29 22:12:47.803  1416  1423 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~G-kkeMp7KOk-i_p0J8vd-w==/de.marysmindmotion.app-DfZppYynX0We71qCKHd_zA==/base.apk' with 1 weak references
+12-29 22:12:50.002  1097  1109 W ndroid.settings: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~G-kkeMp7KOk-i_p0J8vd-w==/de.marysmindmotion.app-DfZppYynX0We71qCKHd_zA==/base.apk' with 1 weak references
+12-29 22:12:51.874  1097  1109 W ndroid.settings: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~G-kkeMp7KOk-i_p0J8vd-w==/de.marysmindmotion.app-DfZppYynX0We71qCKHd_zA==/base.apk' with 1 weak references
+12-29 22:13:01.316  1369  1369 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=de.marysmindmotion.app, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-29 22:13:01.352   560  2310 W PackageConfigPersister: App-specific configuration not found for packageName: de.marysmindmotion.app and userId: 0
+12-29 22:13:01.732   560  2310 D ContentCapturePerUserService: Notified activity assist data for activity: Token{17a8200 ActivityRecord{588bada u0 de.marysmindmotion.app/.MainActivity t9}} without a session Id
+12-29 22:13:03.088  1627  1633 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~G-kkeMp7KOk-i_p0J8vd-w==/de.marysmindmotion.app-DfZppYynX0We71qCKHd_zA==/base.apk' with 1 weak references
