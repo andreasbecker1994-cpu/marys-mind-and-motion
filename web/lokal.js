@@ -10,3 +10,5 @@ const frage=(c,w=[])=>{const los=()=>({docs:Object.entries(samm(c)).filter(([,d]
 const db={collection:c=>frage(c),doc(p){const[c,i]=teil(p),da=()=>Object.hasOwn(samm(c),i)?samm(c)[i]:undefined;return{get:async()=>snap(i,da()),async set(d){sichere(c,{...samm(c),[i]:structuredClone(d)})},async update(d){if(da()===undefined)throw{code:'invalid_argument'};sichere(c,{...samm(c),[i]:{...da(),...structuredClone(d)}})},async delete(){const o={...samm(c)};delete o[i];sichere(c,o)},onSnapshot:cb=>hoere(c,()=>cb(snap(i,da())))}}};
 const N=window.MaryApp;if(N&&!navigator.wakeLock)Object.defineProperty(navigator,'wakeLock',{value:{request:async()=>{N.wach(true);return{release:async()=>N.wach(false)}}}});
 window.claude={use:async n=>n==='db'?db:n==='user'?{id:async()=>'ich'}:n==='tts'&&N?{speak:async t=>N.sprich(t),stop:()=>N.still()}:null}}
+
+if('serviceWorker'in navigator&&/(^|\.)github\.io$|^localhost$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(console.error);

@@ -2,9 +2,15 @@
 
 Persönliche App mit Dienstplan, Kalender, Training, Meditation, Ernährungstracker und Reflexion.
 
-## Auf dem Android-Handy installieren
+## Direkt öffnen
 
-1. Auf dem Handy im Browser bei GitHub anmelden und dieses Projekt öffnen.
+https://andreasbecker1994-cpu.github.io/marys-mind-and-motion/
+
+In Chrome über das Menü **Zum Startbildschirm hinzufügen**. Änderungen auf `main` sind nach wenigen Minuten beim nächsten Öffnen da.
+
+## Als Android-App installieren
+
+1. Dieses Projekt auf dem Handy im Browser öffnen.
 2. Rechts oder unten auf **Releases** tippen und bei der neuesten Version `Marys-Mind-and-Motion.apk` herunterladen.
 3. Die Datei öffnen und die Installation aus dieser Quelle erlauben.
 

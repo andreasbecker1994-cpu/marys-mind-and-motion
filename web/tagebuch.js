@@ -7,7 +7,7 @@ const alles=()=>{for(const n in DR)for(const m in DR[n])sichern(n,m)};
 document.addEventListener('visibilitychange',()=>document.hidden&&alles());addEventListener('pagehide',alles);
 
 R.reflexion=R.tagebuch=()=>{};
-/* Routinen & Wochenziele: eine Seite je Woche nach Andis PDF, ohne Animation */
+/* Routinen & Wochenziele: eine Seite je Woche nach PDF-Vorlage, ohne Animation */
 const RT=[['g','Gym / Krafttraining','3×'],['s','Solarium','2×'],['y','Yoga','1×'],['b','Sachbuch lesen (15 Min.)','2×'],['m','Meditation','regelmäßig'],['e','YAZIO / Ernährung tracken','täglich']],ST=['sehr gut','gut','ausgeglichen','wechselhaft','schwierig'],EN=['sehr viel','ausreichend','mittel','wenig','erschöpft'];
 let rm2=null,rkey2='';
 const rseite=m=>{const v=wert('rout',m),ok=bereit('rout'),ro=ok?'':'readonly',T=(f,l)=>`<textarea data-f="${f}" maxlength="5000" aria-label="${l}" ${ro}>${'\n'+esc(v[f])}</textarea>`,G=(k,a)=>`<div class="gfs">${a.map(g=>`<label><input type="checkbox" data-g="${k}" value="${g}" ${v[k]?.includes?.(g)?'checked':''} ${ok?'':'disabled'}>${g}</label>`).join('')}</div>`,B=(t,q,h)=>`<div class="fbx"><b>${t}</b><small>${q}</small>${h}</div>`;
@@ -25,7 +25,7 @@ const rwo=m=>{if(m>jetzt())return;alles();document.activeElement?.blur?.();rm2=m
 $('rw').onchange=e=>rwo(e.target.value);
 $('rbook').addEventListener('input',e=>{const t=e.target,m=rm2;if(t.dataset.f)notiz('rout',m,t.dataset.f,t.value);else if(t.dataset.ok)notiz('rout',m,t.dataset.ok,t.checked);else if(t.dataset.g)notiz('rout',m,t.dataset.g,[...$('rbook').querySelectorAll(`[data-g=${t.dataset.g}]:checked`)].map(x=>x.value));$('rst').textContent=''});
 
-/* Achtsamkeit: Aufbau der Seiten nach Andis PDF-Vorlage */
+/* Achtsamkeit: Aufbau der Seiten nach PDF-Vorlage */
 const GF=['ruhig','glücklich','ausgeglichen','gestresst','nachdenklich','erschöpft'];
 const ZW='<svg class="zw" viewBox="0 0 66 60" aria-hidden="true"><path d="M1 59 60 3"/><ellipse cx="18" cy="42" rx="13" ry="6" transform="rotate(-38 18 42)"/><ellipse cx="36" cy="28" rx="13" ry="6" transform="rotate(35 36 28)"/><ellipse cx="53" cy="10" rx="13" ry="6" transform="rotate(-38 53 10)"/></svg>',LO='<svg viewBox="0 0 88 50" aria-hidden="true"><path d="M0 49h88M44 49V10M4 36C6 6 82 6 84 36M22 27C24-8 64-8 66 27"/></svg>';
 let bk={m:monday(today()),s:1,o:false},turn=0,bkey='',bt=0;const weit=()=>innerWidth>=900,jetzt=()=>monday(today());
