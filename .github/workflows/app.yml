@@ -1,10 +1,7 @@
-name: Handy-App bauen
-on:
-  push: { branches: [main] }
-  workflow_dispatch:
-permissions: { contents: write }
+name: Emulatortest
+on: { push: { branches: [pruefung] } }
 jobs:
-  bauen:
+  test:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -14,6 +11,14 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.11.1' }
       - run: gradle -p android assembleRelease --no-daemon
-      - run: cp android/app/build/outputs/apk/release/app-release.apk Marys-Mind-and-Motion.apk
-      - run: gh release create "v1.${{ github.run_number }}" Marys-Mind-and-Motion.apk --title "Version 1.${{ github.run_number }}" --notes "Marys-Mind-and-Motion.apk auf dem Handy herunterladen und öffnen."
-        env: { GH_TOKEN: '${{ github.token }}' }
+      - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          script: bash pruefung.sh
+      - run: git config user.name test && git config user.email noreply@anthropic.com && git checkout -b bilder && git add -f bilder && git commit -qm bilder && git push -f origin bilder
+        if: always()
+    permissions: { contents: write }
