@@ -34,4 +34,4 @@ Nur in der Claude-Fassung verfügbar: Kalorien aus freiem Text schätzen.
 
 ## Quellen
 
-Nährwerte: Max Rubner-Institut (2025), Bundeslebensmittelschlüssel 4.0, CC BY 4.0. Markenprodukte: Open Food Facts, ODbL. Schriften: Cormorant Garamond und Figtree, SIL Open Font License. Texterkennung: Tesseract.js, Apache License 2.0.
+Nährwerte: Max Rubner-Institut (2025), Bundeslebensmittelschlüssel 4.0, CC BY 4.0. Markenprodukte: Open Food Facts, ODbL. Schriften: Cormorant Garamond, Figtree und Source Serif 4, SIL Open Font License. Stimme der Meditationen: künstlich erzeugt mit Supertonic 3 (Supertone, OpenRAIL-M). Texterkennung: Tesseract.js, Apache License 2.0.
