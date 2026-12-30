@@ -1,5 +1,5 @@
 /* Web-Fassung: holt bei jedem Öffnen den neuesten Stand und zeigt ohne Internet den zuletzt geladenen. */
-const C='mmm',KERN=['./','style.css','schrift/schrift.css','lokal.js','lesen.js','data.js','rezepte.js','plan.js','mehr.js','kalender.js','tagebuch.js','app.js','foods.csv'];
+const C='mmm',KERN=['./','style.css','schrift/schrift.css','lokal.js','lesen.js','data.js','rezepte.js','plan.js','mehr.js','kalender.js','tagebuch.js','zyklus.js','app.js','foods.csv'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(KERN.map(u=>new Request(u,{cache:'no-cache'})))))});
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
