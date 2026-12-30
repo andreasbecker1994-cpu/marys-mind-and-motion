@@ -89,7 +89,7 @@ const read=()=>{const o={};for(const e of $('form').elements)if(e.name&&(e.type!
 const lines=s=>s.split('\n').map(a=>a.trim()).filter(Boolean);
 const shape=(c,o,x)=>{const d={...x,...o};delete d.id;if(c==='meals'&&(o.recipe!==x.recipe||o.date!==x.date)){delete d.rest;delete d.mp;delete d.fr}if(c==='recipes'){d.ing=lines(o.ing);d.steps=lines(o.steps).join('\n');if(d.ing.join('|')!==(x.ing||[]).join('|')||d.portions!==x.portions){delete d.n;delete d.gr;delete d.fl}}if(c==='meals'&&o.recipe)d.title=rec(o.recipe)?.title||'';if(c==='people'&&d.pos==null)d.pos=Date.now();if(c==='tasks'&&d.done==null)d.done=false;return d};
 $('form').onsubmit=async e=>{e.preventDefault();const o=read(),{c,id,x}=cur,er=t=>{$('err').textContent=t;$('err').hidden=false};if(c==='meals'&&!o.recipe&&!o.title)return er('Wähle ein Rezept oder schreibe einen eigenen Eintrag.');if(c==='shifts'&&!o.from!==!o.to)return er('Bitte Beginn und Ende angeben oder beides leer lassen.');
-const b=$('form').querySelector('.go');b.disabled=true;const ok=await put(c,id||nid(),shape(c,o,x));b.disabled=false;if(ok){$('dlg').close();toast('Gespeichert')}};
+const b=$('form').querySelector('.go');b.disabled=true;const ok=await put(c,id||nid(),shape(c,o,x));b.disabled=false;if(ok){if(c==='shifts'&&!zeig.d){zeig.d=true;draw()}$('dlg').close();toast('Gespeichert')}};
 const get=(c,id)=>c==='tasks'?S.tasks[id]||S.open[id]:c==='recipes'?rec(id):S[c][id];
 const kill=async(c,id)=>{const d=structuredClone(get(c,id));if(await rm(c,id)){$('dlg').close();toast(c==='recipes'&&RZ[id]?'Rezept zurückgesetzt':NAME[c]+' gelöscht',()=>put(c,id,d))}};
 
