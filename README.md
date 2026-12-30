@@ -1,6 +1,6 @@
 # Mary's Mind & Motion
 
-Persönliche App mit Dienstplan, Kalender, Training, Meditation, Ernährungstracker und Reflexion.
+Persönliche App mit Zeitplan, Training, Meditation, Ernährungstracker und Reflexion.
 
 ## Direkt öffnen
 
@@ -18,13 +18,14 @@ Eine neuere Version lässt sich einfach darüber installieren, die Einträge ble
 
 ## Daten
 
-Die Handy-App speichert alles nur auf dem Gerät und arbeitet ohne Internet. Sie gleicht sich nicht automatisch mit der Fassung bei Claude ab. Übertragen geht auf der Startseite unter **Daten sichern oder übertragen**. Beim Deinstallieren gehen die Einträge verloren, deshalb vorher sichern.
+Die Handy-App speichert alles nur auf dem Gerät und arbeitet ohne Internet. Sie gleicht sich nicht mit der Fassung bei Claude ab. Beim Deinstallieren oder Löschen der Browserdaten gehen die Einträge verloren.
 
-Nur in der Claude-Fassung verfügbar: Kalorien aus freiem Text schätzen und Dienstpläne aus Bildschirmfotos lesen.
+Nur in der Claude-Fassung verfügbar: Kalorien aus freiem Text schätzen.
 
 ## Aufbau
 
 - `web/` die App (HTML, CSS, JavaScript). `lokal.js` speichert auf dem Gerät.
+- `web/lesen.js` und `web/lesen/` lesen den Dienstplan-Screenshot direkt auf dem Gerät.
 - `android/` die Hülle für Android.
 - `.github/workflows/app.yml` baut bei jeder Änderung eine neue APK.
 - `packen.py` bereitet eine neue Claude-Fassung in `web/` für das Handy vor.
@@ -33,4 +34,4 @@ Nur in der Claude-Fassung verfügbar: Kalorien aus freiem Text schätzen und Die
 
 ## Quellen
 
-Nährwerte: Max Rubner-Institut (2025), Bundeslebensmittelschlüssel 4.0, CC BY 4.0. Markenprodukte: Open Food Facts, ODbL. Schriften: Cormorant Garamond und Figtree, SIL Open Font License.
+Nährwerte: Max Rubner-Institut (2025), Bundeslebensmittelschlüssel 4.0, CC BY 4.0. Markenprodukte: Open Food Facts, ODbL. Schriften: Cormorant Garamond und Figtree, SIL Open Font License. Texterkennung: Tesseract.js, Apache License 2.0.

@@ -17,6 +17,7 @@ public class MainActivity extends Activity {
     private WebView web;
     private TextToSpeech tts;
     private boolean ttsBereit;
+    private ValueCallback<Uri[]> wahl;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -32,7 +33,14 @@ public class MainActivity extends Activity {
         s.setAllowContentAccess(false);
         s.setMediaPlaybackRequiresUserGesture(false);
         web.addJavascriptInterface(new Bruecke(), "MaryApp");
-        web.setWebChromeClient(new WebChromeClient());
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
+                if (wahl != null) wahl.onReceiveValue(null);
+                wahl = cb;
+                Intent i = new Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE).setType("image/*").putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+                try { startActivityForResult(i, 1); return true; } catch (Exception e) { wahl = null; return false; }
+            }
+        });
         web.setWebViewClient(new WebViewClient() {
             @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
                 Uri u = r.getUrl();
@@ -50,6 +58,18 @@ public class MainActivity extends Activity {
         });
         setContentView(web);
         web.loadUrl("https://" + HOST + "/index.html");
+    }
+
+    @Override protected void onActivityResult(int n, int ok, Intent d) {
+        super.onActivityResult(n, ok, d);
+        if (n != 1 || wahl == null) return;
+        Uri[] u = null;
+        if (ok == RESULT_OK && d != null) {
+            if (d.getClipData() != null) { u = new Uri[d.getClipData().getItemCount()]; for (int i = 0; i < u.length; i++) u[i] = d.getClipData().getItemAt(i).getUri(); }
+            else if (d.getData() != null) u = new Uri[]{ d.getData() };
+        }
+        wahl.onReceiveValue(u);
+        wahl = null;
     }
 
     private static String art(String p) {
