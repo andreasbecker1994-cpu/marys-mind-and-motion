@@ -1,6 +1,6 @@
 # Mary's Mind & Motion
 
-Persönliche App mit Zeitplan, Training, Meditation, Ernährungstracker und Reflexion.
+Persönliche App mit Zeitplan (Dienste, Aufgaben, Kochen), Training, Meditation, Ernährungstracker, Zykluszeit und Reflexion.
 
 ## Direkt öffnen
 

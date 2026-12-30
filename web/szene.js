@@ -1,0 +1,30 @@
+/* Übergänge zwischen den Bereichen. gehe(b) ersetzt go() beim Antippen: Kacheln fliegen heran, das Tagebuch schlägt sich auf, ein Weg wird gegangen.
+   Bei reduzierter Bewegung und bei allen anderen Knöpfen wechselt die Ansicht sofort. */
+const FX={meditation:'tief',zyklus:'zoom',reflexion:'zoom',rueckblick:'flug',tagebuch:'buch',routinen:'gang',achtsamkeit:'gang'};
+let fxz=0;
+const fxAus=ms=>{clearTimeout(fxz);fxz=setTimeout(()=>{fxz=0;document.querySelectorAll('.fxk,.bu').forEach(e=>e.remove());document.querySelector('.spaet')?.classList.remove('spaet')},ms)};
+const fxKopie=b=>{const r=b.getBoundingClientRect(),c=b.cloneNode(true);c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));c.removeAttribute('data-v');c.setAttribute('aria-hidden','true');c.tabIndex=-1;c.classList.add('fxk');Object.assign(c.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});document.body.append(c);return[c,r]};
+const FN={
+/* Wie bei Netflix: die Kachel wächst durch den Bildschirm, dahinter kommt die neue Ansicht nach vorn */
+zoom(b,v){const[c,r]=fxKopie(b),s=Math.max(innerWidth/r.width,innerHeight/r.height),x=innerWidth/2-r.left-r.width/2,y=innerHeight/2-r.top-r.height/2;if(v==='reflexion')$('v-reflexion').classList.add('spaet');go(v);scrollTo(0,0);
+c.animate([{transform:'none',opacity:1},{transform:`translate(${x*.75}px,${y*.75}px) scale(${s*.6})`,opacity:1,offset:.45},{transform:`translate(${x}px,${y}px) scale(${s*1.7})`,opacity:0}],{duration:1100,easing:'cubic-bezier(.45,.05,.35,1)',fill:'forwards'});
+const a=$('app');a.style.transformOrigin='50% 42vh';a.animate([{opacity:0,transform:'scale(.82)'},{opacity:0,transform:'scale(.86)',offset:.35},{opacity:1,transform:'none'}],{duration:1200,easing:'cubic-bezier(.3,.6,.3,1)'});fxAus(v==='reflexion'?2300:1150)},
+/* Meditation: die Kachel kommt gerade nach vorn auf einen zu, wird durchsichtig und ist weg */
+tief(b,v){const[c,r]=fxKopie(b),x=innerWidth/2-r.left-r.width/2,y=innerHeight/2-r.top-r.height/2,s=Math.max(innerWidth/r.width,innerHeight/r.height);go(v);scrollTo(0,0);
+c.animate([{transform:'none',opacity:1},{transform:`translate(${x}px,${y}px) scale(1.45)`,opacity:1,offset:.38,easing:'cubic-bezier(.4,0,.6,1)'},{opacity:1,offset:.62},{transform:`translate(${x}px,${y}px) scale(${s*1.6})`,opacity:0}],{duration:1400,easing:'cubic-bezier(.4,0,.7,.7)',fill:'forwards'});
+$('app').animate([{opacity:0},{opacity:0,offset:.6},{opacity:1}],{duration:1700,easing:'ease-out'});fxAus(1450)},
+/* Der Wochenrückblick kommt aus der Ferne angeflogen */
+flug(b,v){const[c]=fxKopie(b);go(v);scrollTo(0,0);c.animate([{transform:'none',opacity:1},{transform:'scale(.2) rotate(-5deg)',opacity:0}],{duration:380,easing:'ease-in',fill:'forwards'});
+const e=$('v-'+v);e.style.transformOrigin='50% 38vh';e.animate([{transform:'perspective(900px) translateZ(-9000px) rotateX(35deg) rotateZ(-7deg)',opacity:0},{opacity:1,offset:.3},{transform:'perspective(900px) translateZ(80px) rotateX(-2deg) rotateZ(0deg)',opacity:1,offset:.8},{transform:'perspective(900px) translateZ(0) rotateX(0deg) rotateZ(0deg)',opacity:1}],{duration:1150,delay:120,fill:'backwards',easing:'cubic-bezier(.25,.6,.3,1)'});fxAus(1300)},
+/* Das Tagebuch legt sich hin, der Deckel geht auf, eine Seite blättert um */
+buch(b,v){const r=b.getBoundingClientRect(),c=b.cloneNode(true);c.removeAttribute('data-v');go(v);scrollTo(0,0);queueMicrotask(()=>{const z=$('buchs').getBoundingClientRect(),u=document.createElement('div');u.className='bu';u.setAttribute('aria-hidden','true');Object.assign(u.style,{left:z.left+'px',top:z.top+'px',width:z.width+'px',height:z.height+'px'});
+const s=document.createElement('div'),d=document.createElement('div');s.innerHTML=`<div class="bs"><div class="wege"><img src="wege.webp" alt=""><svg viewBox="12 28 566 212">${emblem}<path d="${LOGO.line}" stroke="var(--ink)"/>${WM}${pth('word')}${pth('amp')}${TAG}</svg></div></div><div></div>`;s.querySelectorAll('path').forEach(e=>e.setAttribute('pathLength','1'));d.append(c,document.createElement('div'));u.append(s,d);document.body.append(u);
+u.animate([{transform:`translate(${r.left-z.left}px,${r.top-z.top}px) scale(${r.width/z.width},${r.height/z.height})`},{transform:'none'}],{duration:520,easing:'cubic-bezier(.4,0,.2,1)'});$('buchs').animate([{opacity:0},{opacity:0,offset:.99},{opacity:1}],{duration:530});
+const um=(e,w)=>e.animate([{transform:'rotateY(0)'},{transform:'rotateY(-180deg)'}],{duration:1000,delay:w,easing:'cubic-bezier(.45,.05,.35,1)',fill:'both'});um(d,560);um(s,2750).onfinish=()=>fxAus(0);u.onclick=()=>{$('buchs').getAnimations().forEach(x=>x.cancel());fxAus(0)};
+setTimeout(()=>{u.style.zIndex=41},560)});fxAus(4200)},
+/* Einen der zwei Wege gehen: das Bild kommt näher und blendet in die neue Ansicht */
+gang(b,v){const l=b.matches('.wl'),w=$('wege');w.querySelector('img').animate([{transform:'none'},{transform:'scale(2.6)'}],{duration:760,easing:'cubic-bezier(.5,0,.7,.6)',fill:'forwards'}).id='g';w.querySelector('img').style.transformOrigin=l?'25% 38%':'80% 40%';const t=[...w.querySelectorAll('.weg,h3')].map(e=>e.animate([{opacity:1},{opacity:0}],{duration:300,fill:'forwards'}));
+const a=$('buchs').animate([{opacity:1},{opacity:1,offset:.55},{opacity:0}],{duration:760,fill:'forwards'});fxAus(1300);setTimeout(()=>{if(view==='tagebuch'){go(v);scrollTo(0,0);$('v-'+v).animate([{opacity:0,transform:'scale(.93)'},{opacity:1,transform:'none'}],{duration:480,easing:'ease-out'})}w.querySelector('img').getAnimations().forEach(x=>x.cancel());t.forEach(x=>x.cancel());a.cancel()},740)}};
+const gehe=b=>{const v=b.dataset.v,f=b.matches('.tile,.weg')&&b.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches?FX[v]:'';if(!f){go(v);scrollTo(0,0);return}if(fxz)return;FN[f](b,v)};
+/* Bilder vorab holen, damit Buch und Figuren ohne Lücke erscheinen */
+const vorab=n=>n.forEach(x=>{new Image().src=x+'.webp'});setTimeout(()=>vorab(['s-gipfel','s-see','m-zeit','m-reflex','wege','g-essen','g-train','g-medi','g-zeit','g-reflex','f-papier','f-konfetti','f-avocado','f-sofa','f-kartoffel','f-stange','f-faultier']),6500);
