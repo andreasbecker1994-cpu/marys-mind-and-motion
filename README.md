@@ -14,7 +14,11 @@ In Chrome über das Menü **Zum Startbildschirm hinzufügen**. Änderungen auf `
 2. Rechts oder unten auf **Releases** tippen und bei der neuesten Version `Marys-Mind-and-Motion.apk` herunterladen.
 3. Die Datei öffnen und die Installation aus dieser Quelle erlauben.
 
-Eine neuere Version lässt sich einfach darüber installieren, die Einträge bleiben erhalten.
+Neue Fassungen aus `web/` lädt die App selbst und zeigt sie beim nächsten Öffnen. Nur bei Änderungen an der Android-Hülle, etwa am Widget, muss eine neue APK darüber installiert werden. Die Einträge bleiben dabei erhalten.
+
+## Widget und Umzug aus Chrome
+
+Das Widget „Mein Tag“ gehört zur Android-App. In Chrome führt der Knopf **Widget einrichten** unten auf der Startseite durch die Installation und nimmt die Einträge direkt von App zu App mit.
 
 ## Daten
 
@@ -28,10 +32,10 @@ Nur in der Claude-Fassung verfügbar: Kalorien aus freiem Text schätzen.
 - `web/lesen.js` und `web/lesen/` lesen den Dienstplan-Screenshot direkt auf dem Gerät.
 - `android/` die Hülle für Android.
 - `.github/workflows/app.yml` baut bei jeder Änderung eine neue APK.
-- `packen.py` bereitet eine neue Claude-Fassung in `web/` für das Handy vor.
+- `packen.py` bereitet eine neue Claude-Fassung in `web/` für das Handy vor und schreibt `web/stand.json`, woran die Android-App neue Dateien erkennt.
 
 `android/app/test.keystore` ist ein Testschlüssel mit bekanntem Passwort. Für den Play Store wäre ein eigener, geheimer Schlüssel nötig.
 
 ## Quellen
 
-Nährwerte: Max Rubner-Institut (2025), Bundeslebensmittelschlüssel 4.0, CC BY 4.0. Markenprodukte: Open Food Facts, ODbL. Schriften: Cormorant Garamond, Figtree und Source Serif 4, SIL Open Font License. Stimme der Meditationen: künstlich erzeugt mit Supertonic 3 (Supertone, OpenRAIL-M). Texterkennung: Tesseract.js, Apache License 2.0.
+Nährwerte: Max Rubner-Institut (2025), Bundeslebensmittelschlüssel 4.0, CC BY 4.0. Markenprodukte: Open Food Facts, ODbL. Schriften: Cormorant Garamond, Figtree und Source Serif 4, SIL Open Font License. Stimme der Meditationen: künstlich erzeugt mit Supertonic 3 (Supertone, OpenRAIL-M). Symbole im Kalender: Tabler Icons, MIT. Texterkennung: Tesseract.js, Apache License 2.0.

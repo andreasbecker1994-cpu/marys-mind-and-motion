@@ -9,12 +9,16 @@ import android.view.WindowManager;
 import android.webkit.*;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.Locale;
 
 /** Zeigt die Web-App aus den Assets. Alle Daten bleiben im Speicher dieser App auf dem Gerät. */
 public class MainActivity extends Activity {
     private static final String HOST = "app.local";
+    private static final String SEITE = "https://andreasbecker1994-cpu.github.io/marys-mind-and-motion/";
     private WebView web;
+    private Stand stand;
+    private volatile String empfang = "";
     private TextToSpeech tts;
     private boolean ttsBereit;
     private ValueCallback<Uri[]> wahl;
@@ -24,6 +28,10 @@ public class MainActivity extends Activity {
         tts = new TextToSpeech(this, s -> {
             if (s == TextToSpeech.SUCCESS) { tts.setLanguage(Locale.GERMANY); tts.setSpeechRate(.85f); ttsBereit = true; }
         });
+        InputStream liste = null;
+        try { liste = getAssets().open("stand.json"); } catch (IOException ignored) { }
+        stand = new Stand(new java.io.File(getFilesDir(), "stand"), liste);
+        if (b == null) { empfange(getIntent()); new Thread(() -> stand.hole(SEITE)).start(); }
         web = new WebView(this);
         web.setBackgroundColor(getColor(R.color.grund));
         WebSettings s = web.getSettings();
@@ -47,7 +55,7 @@ public class MainActivity extends Activity {
                 if (!HOST.equals(u.getHost())) return new WebResourceResponse("text/plain", "utf-8", 403, "Gesperrt", null, new ByteArrayInputStream(new byte[0]));
                 String p = u.getPath();
                 p = p == null || p.length() < 2 ? "index.html" : p.substring(1);
-                try { return new WebResourceResponse(art(p), "utf-8", getAssets().open(p)); }
+                try { InputStream n = stand.oeffne(p); return new WebResourceResponse(art(p), "utf-8", n != null ? n : getAssets().open(p)); }
                 catch (IOException e) { return new WebResourceResponse("text/plain", "utf-8", 404, "Fehlt", null, new ByteArrayInputStream(new byte[0])); }
             }
             @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
@@ -57,7 +65,27 @@ public class MainActivity extends Activity {
             }
         });
         setContentView(web);
-        web.loadUrl("https://" + HOST + "/index.html");
+        web.loadUrl("https://" + HOST + "/index.html" + (ziel(getIntent()) == null ? "" : "#" + ziel(getIntent())));
+    }
+
+    /** Vom Widget aus: gleich die passende Ansicht. Nur diese beiden sind erlaubt. */
+    private static String ziel(Intent i) {
+        String z = i == null ? null : i.getStringExtra(Widget.ZIEL);
+        return "dienst".equals(z) || "aufgaben".equals(z) ? z : null;
+    }
+    /** Einträge aus der Chrome-Fassung. Übernommen werden sie erst, wenn man in der App zustimmt. */
+    private void empfange(Intent i) {
+        Uri u = i == null ? null : i.getData();
+        if (u == null || !"marysmm".equals(u.getScheme())) return;
+        String d = u.getQueryParameter("d");
+        if (d != null && d.matches("[A-Za-z0-9_-]+")) empfang = d;
+    }
+    @Override protected void onNewIntent(Intent i) {
+        super.onNewIntent(i);
+        empfange(i);
+        if (!empfang.isEmpty()) web.evaluateJavascript("window.empfang&&empfang()", null);
+        String z = ziel(i);
+        if (z != null) web.evaluateJavascript("document.querySelectorAll('dialog[open]').forEach(d=>d.close());go('" + z + "');scrollTo(0,0)", null);
     }
 
     @Override protected void onActivityResult(int n, int ok, Intent d) {
@@ -93,6 +121,8 @@ public class MainActivity extends Activity {
 
     private class Bruecke {
         @JavascriptInterface public void sprich(String t) { if (ttsBereit) tts.speak(t, TextToSpeech.QUEUE_FLUSH, null, "m"); }
+        @JavascriptInterface public void widget(String json) { Widget.merke(getApplicationContext(), json); }
+        @JavascriptInterface public String holen() { String d = empfang; empfang = ""; return d; }
         @JavascriptInterface public void still() { if (ttsBereit) tts.stop(); }
         @JavascriptInterface public void wach(boolean an) {
             runOnUiThread(() -> { if (an) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); });

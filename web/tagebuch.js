@@ -17,7 +17,7 @@ return`<div class="pgp"><header><p>MARY'S</p><b>Mind & Motion</b><p>Struktur im 
 <div><p class="rtk"><b>MEINE ROUTINEN & WOCHENZIELE</b><small>Was habe ich geschafft? Was hat gut in meinen Schichtalltag gepasst?</small></p><div class="rtb"><div class="rz kpf"><b>Routine</b><b>Ziel</b><b>Erreicht</b><b class="nt">Notiz</b></div>${RT.map(([k,n,z])=>`<div class="rz"><span>${n}</span><span>${z}</span><label><input type="checkbox" data-ok="ok_${k}" ${v['ok_'+k]?'checked':''} ${ok?'':'disabled'} aria-label="${n} erreicht"></label><input class="nt" data-f="n_${k}" maxlength="300" autocomplete="off" placeholder="Notiz" aria-label="Notiz zu ${n}" value="${esc(v['n_'+k])}" ${ro}></div>`).join('')}</div></div>
 <div class="paar">${B('DAS NEHME ICH MIT','Was habe ich diese Woche über mich gelernt?',T('mit','Das nehme ich mit'))}${B('MEIN FOKUS FÜR NÄCHSTE WOCHE','Was möchte ich beibehalten, verändern oder ausprobieren?',T('fokus','Mein Fokus für nächste Woche'))}</div>
 <div class="fbx dnk"><b>DREI DINGE, FÜR DIE ICH DANKBAR BIN</b><div>${[1,2,3].map(i=>`<label class="dk3">${i}.<input data-f="d${i}" maxlength="500" autocomplete="off" aria-label="Dankbar für, ${i}" value="${esc(v['d'+i])}" ${ro}></label>`).join('')}</div></div>
-<p class="zit">Ich muss nicht jede Woche perfekt sein. Ich darf bewusst wachsen – in meinem Tempo.</p>
+<p class="zit">${spruch('rout',m)}</p>
 <footer><button data-a="rwo" data-n="-1">‹ Zurück</button><span>MARY'S MIND & MOTION</span><button data-a="rwo" data-n="1" ${m>=jetzt()?'disabled':''}>Weiter ›</button></footer></div>`};
 R.routinen=()=>{rm2??=jetzt();const J=jetzt(),ws=new Set([J,rm2,...Object.keys(S.rout)]);$('rw').innerHTML=[...ws].sort().reverse().map(m=>`<option value="${esc(m)}" ${m===rm2?'selected':''}>${m===J?'Diese Woche':'KW '+kw(m)+', '+tag(m)}</option>`).join('');$('rv').disabled=rm2>=J;
 const k=JSON.stringify([rm2,bereit('rout'),wert('rout',rm2)]);if(k===rkey2)return;const a=document.activeElement;if(rkey2&&$('rbook').contains(a)&&a.matches('textarea,input'))return;rkey2=k;$('rbook').innerHTML=rseite(rm2)};
@@ -41,7 +41,7 @@ return`<div class="pgp">${kopf}${s===1?`<p class="vb">Woche vom<span>${tag(m)}</
 :B('05','DAS MÖCHTE ICH LOSLASSEN','Welche Gedanken, Sorgen oder Gewohnheiten dürfen leichter werden oder gehen?',T('los','Das möchte ich loslassen'))
 +B('06','MEINE INTENTION FÜR DIE NEUE WOCHE','Was möchte ich bewusster machen? Was möchte ich mir selbst schenken?',T('int','Meine Intention für die neue Woche'))
 +B('07','EIN GEDANKE FÜR DIE WOCHE','Ein Satz, der mich begleiten und an das erinnern darf, was mir wichtig ist.',T('ged','Ein Gedanke für die Woche'))
-+'<div class="trio"><p><b>PAUSE</b>Ich darf innehalten.</p><p><b>VERTRAUEN</b>Kleine Schritte zählen.</p><p><b>WACHSTUM</b>Ich wachse in meinem Tempo.</p></div><p class="zit">„Ich darf wachsen, ohne mich unter Druck zu setzen.“</p>'}${fuss}</div>`};
++`<div class="trio"><p><b>PAUSE</b>${spruch('pause',m)}</p><p><b>VERTRAUEN</b>${spruch('vertrauen',m)}</p><p><b>WACHSTUM</b>${spruch('wachstum',m)}</p></div><p class="zit">„${spruch('acht',m)}“</p>`}${fuss}</div>`};
 const DECK='<button class="cov" data-a="auf"><i></i><b>Achtsamkeit</b><span>Mein Tagebuch</span></button>',LEER='<div class="pgp"></div>';
 const bild=b=>!b.o?{L:'',R:DECK}:weit()?{L:seite(b.m,1),R:seite(b.m,2)}:{L:'',R:seite(b.m,b.s)};
 const lege=(v,x='')=>{const b=$('book');b.classList.toggle('w',weit());b.innerHTML=(weit()?`<div class="L">${v.L}</div>`:'')+`<div class="R">${v.R}</div>`+x};

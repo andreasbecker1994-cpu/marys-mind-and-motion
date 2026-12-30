@@ -7,3 +7,9 @@ if 'lokal.js' not in h:h=h.replace('<script src="data.js">','<script src="lokal.
 p.write_text(h)
 h=p.read_text()
 if 'manifest.webmanifest' not in h:p.write_text(h.replace('</head>','<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="symbol-gruen-192.png"><link rel="apple-touch-icon" href="symbol-gruen-192.png"></head>',1))
+
+# Liste aller Dateien mit Prüfsumme: daran erkennt die Android-App, was sie neu laden muss
+import hashlib,json,re
+v=re.search(r'Version (\d+)\.(\d+)\.(\d+)',p.read_text());z=[int(x) for x in v.groups()]
+f={str(x.relative_to(w)).replace('\\','/'):hashlib.sha256(x.read_bytes()).hexdigest() for x in sorted(w.rglob('*')) if x.is_file() and x.name not in('stand.json','sw.js')}
+(w/'stand.json').write_text(json.dumps({'n':z[0]*10000+z[1]*100+z[2],'v':'.'.join(v.groups()),'f':f},separators=(',',':')))
