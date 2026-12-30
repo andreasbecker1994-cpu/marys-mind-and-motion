@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Widget für eine Kachel: Zeichnung, Name und ein bis zwei Zeilen Stand -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/widget_grund" android:clipToOutline="true" android:theme="@android:style/Theme.DeviceDefault.Light">
+    <ImageView android:id="@+id/grund" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:importantForAccessibility="no" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center_horizontal" android:paddingHorizontal="10dp" android:paddingTop="8dp" android:paddingBottom="10dp">
+        <ImageView android:id="@+id/bild" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:scaleType="fitCenter" android:importantForAccessibility="no" />
+        <TextView android:id="@+id/d0" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#2B1B15" android:textSize="18sp" android:ellipsize="end" android:layout_marginTop="2dp" android:gravity="center" android:fontFamily="serif" android:textStyle="bold" android:maxLines="1" />
+        <TextView android:id="@+id/d1" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#2B1B15" android:textSize="14sp" android:ellipsize="end" android:gravity="center" android:maxLines="3" />
+        <ProgressBar android:id="@+id/balken" style="@android:style/Widget.ProgressBar.Horizontal" android:layout_width="match_parent" android:layout_height="7dp" android:layout_marginHorizontal="8dp" android:layout_marginVertical="4dp" android:progressDrawable="@drawable/widget_balken" android:max="100" android:visibility="gone" />
+        <TextView android:id="@+id/d2" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#4A362E" android:textSize="12.5sp" android:ellipsize="end" android:gravity="center" android:maxLines="1" />
+    </LinearLayout>
+</FrameLayout>

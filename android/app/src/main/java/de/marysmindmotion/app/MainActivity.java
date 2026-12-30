@@ -68,10 +68,10 @@ public class MainActivity extends Activity {
         web.loadUrl("https://" + HOST + "/index.html" + (ziel(getIntent()) == null ? "" : "#" + ziel(getIntent())));
     }
 
-    /** Vom Widget aus: gleich die passende Ansicht. Nur diese beiden sind erlaubt. */
+    /** Vom Widget aus: gleich die passende Ansicht. Nur diese sind erlaubt. */
     private static String ziel(Intent i) {
         String z = i == null ? null : i.getStringExtra(Widget.ZIEL);
-        return "dienst".equals(z) || "aufgaben".equals(z) ? z : null;
+        return z != null && z.matches("dienst|aufgaben|training|meditation|ernaehrung|zyklus|reflexion") ? z : null;
     }
     /** Einträge aus der Chrome-Fassung. Übernommen werden sie erst, wenn man in der App zustimmt. */
     private void empfange(Intent i) {
@@ -122,6 +122,7 @@ public class MainActivity extends Activity {
     private class Bruecke {
         @JavascriptInterface public void sprich(String t) { if (ttsBereit) tts.speak(t, TextToSpeech.QUEUE_FLUSH, null, "m"); }
         @JavascriptInterface public void widget(String json) { Widget.merke(getApplicationContext(), json); }
+        @JavascriptInterface public boolean anheften(String name) { return Kachel.anheften(getApplicationContext(), name); }
         @JavascriptInterface public String holen() { String d = empfang; empfang = ""; return d; }
         @JavascriptInterface public void still() { if (ttsBereit) tts.stop(); }
         @JavascriptInterface public void wach(boolean an) {

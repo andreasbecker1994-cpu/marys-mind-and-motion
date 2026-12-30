@@ -28,6 +28,7 @@ public class Widget extends AppWidgetProvider {
         c.getSharedPreferences("widget", 0).edit().putString("daten", json).apply();
         AppWidgetManager m = AppWidgetManager.getInstance(c);
         for (int id : m.getAppWidgetIds(new ComponentName(c, Widget.class))) zeige(c, m, id);
+        Kachel.alle(c);
     }
 
     @Override public void onUpdate(Context c, AppWidgetManager m, int[] ids) { for (int id : ids) zeige(c, m, id); }
@@ -47,19 +48,9 @@ public class Widget extends AppWidgetProvider {
         if (json == null) { d0 = "Mein Tag"; d1 = "App öffnen"; d2 = "um zu starten"; }
         else try {
             JSONObject o = new JSONObject(json);
-            JSONArray s = o.getJSONArray("s"), t = o.getJSONArray("t");
-            for (int i = 0; i < s.length(); i++) {
-                JSONArray x = s.getJSONArray(i);
-                LocalDate tag = LocalDate.parse(x.getString(0));
-                LocalDateTime von = LocalDateTime.parse(x.getString(0) + "T" + x.getString(1)), bis = LocalDateTime.parse(x.getString(0) + "T" + x.getString(2));
-                if (!bis.isAfter(von)) bis = bis.plusDays(1);
-                if (!bis.isAfter(jetzt)) continue;
-                boolean laeuft = !von.isAfter(jetzt);
-                if (laeuft) d0 = "Dienst läuft";
-                d1 = laeuft || tag.equals(heute) ? "Heute" : tag.equals(heute.plusDays(1)) ? "Morgen" : tag.format(DateTimeFormatter.ofPattern("EE d. MMM", Locale.GERMANY));
-                d2 = laeuft ? "bis " + x.getString(2) + " Uhr" : x.getString(1) + " bis " + x.getString(2);
-                break;
-            }
+            JSONArray t = o.getJSONArray("t");
+            String[] d = dienst(o, jetzt);
+            d0 = d[0]; d1 = d[1]; d2 = d[2];
             for (int i = 0; i < t.length(); i++) {
                 JSONArray x = t.getJSONArray(i);
                 if (x.getString(0).equals(heute.toString())) auf.add((x.getString(1).isEmpty() ? "" : x.getString(1) + "  ") + x.getString(2));
@@ -83,7 +74,25 @@ public class Widget extends AppWidgetProvider {
         return v;
     }
 
-    private static PendingIntent oeffne(Context c, int nr, String ziel) {
+    /** Laufender oder nächster Dienst: Überschrift, Tag, Uhrzeit */
+    static String[] dienst(JSONObject o, LocalDateTime jetzt) throws JSONException {
+        JSONArray s = o.getJSONArray("s");
+        LocalDate heute = jetzt.toLocalDate();
+        for (int i = 0; i < s.length(); i++) {
+            JSONArray x = s.getJSONArray(i);
+            LocalDate tag = LocalDate.parse(x.getString(0));
+            LocalDateTime von = LocalDateTime.parse(x.getString(0) + "T" + x.getString(1)), bis = LocalDateTime.parse(x.getString(0) + "T" + x.getString(2));
+            if (!bis.isAfter(von)) bis = bis.plusDays(1);
+            if (!bis.isAfter(jetzt)) continue;
+            boolean laeuft = !von.isAfter(jetzt);
+            return new String[] { laeuft ? "Dienst läuft" : "Nächster Dienst",
+                laeuft || tag.equals(heute) ? "Heute" : tag.equals(heute.plusDays(1)) ? "Morgen" : tag.format(DateTimeFormatter.ofPattern("EE d. MMM", Locale.GERMANY)),
+                laeuft ? "bis " + x.getString(2) + " Uhr" : x.getString(1) + " bis " + x.getString(2) };
+        }
+        return new String[] { "Nächster Dienst", "Noch keiner", "" };
+    }
+
+    static PendingIntent oeffne(Context c, int nr, String ziel) {
         Intent i = new Intent(c, MainActivity.class).putExtra(ZIEL, ziel).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         return PendingIntent.getActivity(c, nr, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }

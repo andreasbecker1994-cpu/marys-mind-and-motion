@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/feld" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:padding="4dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/widget_karte" android:paddingStart="6dp" android:paddingEnd="8dp">
+        <ImageView android:id="@+id/bild" android:layout_width="46dp" android:layout_height="46dp" android:layout_marginEnd="6dp" android:scaleType="fitCenter" android:importantForAccessibility="no" />
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:id="@+id/d0" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#43582F" android:textSize="15sp" android:ellipsize="end" android:fontFamily="serif" android:textStyle="bold" android:maxLines="1" />
+            <TextView android:id="@+id/d1" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#2B1B15" android:textSize="12.5sp" android:ellipsize="end" android:maxLines="2" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

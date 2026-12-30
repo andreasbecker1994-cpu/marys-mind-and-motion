@@ -18,7 +18,7 @@ Neue Fassungen aus `web/` lädt die App selbst und zeigt sie beim nächsten Öff
 
 ## Widget und Umzug aus Chrome
 
-Das Widget „Mein Tag“ gehört zur Android-App. In Chrome führt der Knopf **Widget einrichten** unten auf der Startseite durch die Installation und nimmt die Einträge direkt von App zu App mit.
+Die Android-App bringt ein Widget je Kachel mit, dazu „Alles auf einen Blick“. Hinzufügen geht in der App unten auf der Startseite über **Widgets**. In Chrome führt der Knopf **Widget einrichten** unten auf der Startseite durch die Installation und nimmt die Einträge direkt von App zu App mit.
 
 ## Daten
 

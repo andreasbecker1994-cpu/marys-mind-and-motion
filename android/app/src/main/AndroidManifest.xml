@@ -11,5 +11,29 @@
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info" />
         </receiver>
+        <receiver android:name=".Kachel$Training" android:exported="false" android:label="@string/widget_training">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_training" />
+        </receiver>
+        <receiver android:name=".Kachel$Meditation" android:exported="false" android:label="@string/widget_meditation">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_meditation" />
+        </receiver>
+        <receiver android:name=".Kachel$Ernaehrung" android:exported="false" android:label="@string/widget_ernaehrung">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_ernaehrung" />
+        </receiver>
+        <receiver android:name=".Kachel$Zykluszeit" android:exported="false" android:label="@string/widget_zykluszeit">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_zykluszeit" />
+        </receiver>
+        <receiver android:name=".Kachel$Reflexion" android:exported="false" android:label="@string/widget_reflexion">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_reflexion" />
+        </receiver>
+        <receiver android:name=".Kachel$Alles" android:exported="false" android:label="@string/widget_alles">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_alles" />
+        </receiver>
     </application>
 </manifest>
