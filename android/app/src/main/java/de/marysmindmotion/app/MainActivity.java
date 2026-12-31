@@ -80,6 +80,8 @@ public class MainActivity extends Activity {
         String d = u.getQueryParameter("d");
         if (d != null && d.matches("[A-Za-z0-9_-]+")) empfang = d;
     }
+    /** Im Widget Abgehaktes übernehmen */
+    @Override protected void onResume() { super.onResume(); web.evaluateJavascript("window.ausWidget&&ausWidget()", null); }
     @Override protected void onNewIntent(Intent i) {
         super.onNewIntent(i);
         empfange(i);
@@ -122,6 +124,8 @@ public class MainActivity extends Activity {
     private class Bruecke {
         @JavascriptInterface public void sprich(String t) { if (ttsBereit) tts.speak(t, TextToSpeech.QUEUE_FLUSH, null, "m"); }
         @JavascriptInterface public void widget(String json) { Widget.merke(getApplicationContext(), json); }
+        @JavascriptInterface public String erledigt() { return Widget.fertig(getApplicationContext()); }
+        @JavascriptInterface public void uebernommen(String json) { Widget.uebernommen(getApplicationContext(), json); }
         @JavascriptInterface public boolean anheften(String name) { return Kachel.anheften(getApplicationContext(), name); }
         @JavascriptInterface public String holen() { String d = empfang; empfang = ""; return d; }
         @JavascriptInterface public void still() { if (ttsBereit) tts.stop(); }

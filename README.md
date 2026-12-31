@@ -18,7 +18,7 @@ Neue Fassungen aus `web/` lädt die App selbst und zeigt sie beim nächsten Öff
 
 ## Widget und Umzug aus Chrome
 
-Die Android-App bringt ein Widget je Kachel mit, dazu „Alles auf einen Blick“. „Mein Tag“ zeigt neben dem nächsten Dienst die offenen Aufgaben und privaten Einträge von heute. Hinzufügen geht in der App unten auf der Startseite über **Widgets**. In Chrome führt der Knopf **Widget einrichten** unten auf der Startseite durch die Installation und nimmt die Einträge direkt von App zu App mit.
+Die Android-App bringt ein Widget je Kachel mit, dazu „Alles auf einen Blick“. „Mein Tag“ zeigt neben dem nächsten Dienst die offenen Aufgaben und privaten Einträge von heute. Ein Tipp auf den Kreis hakt einen Eintrag ab, die App übernimmt das beim nächsten Öffnen. Hinzufügen geht in der App unten auf der Startseite über **Widgets**. In Chrome führt der Knopf **Widget einrichten** unten auf der Startseite durch die Installation und nimmt die Einträge direkt von App zu App mit.
 
 ## Daten
 
