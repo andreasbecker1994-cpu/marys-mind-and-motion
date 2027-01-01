@@ -24,7 +24,7 @@ import org.json.JSONObject;
     Ein Tipp auf den Kreis hakt ab: Der Schlüssel des Eintrags kommt in die Liste "fertig", die Zeile verschwindet sofort,
     und die App übernimmt den Haken, sobald sie wieder läuft (Bruecke.erledigt, ausWidget in lokal.js). */
 public class Widget extends AppWidgetProvider {
-    static final String ZIEL = "ziel";
+    static final String ZIEL = "ziel", NOTIZ = "notiz";
     private static final int[] ZEILEN = { R.id.a1, R.id.a2, R.id.a3, R.id.a4, R.id.a5, R.id.a6 };
     private static final int[] REIHEN = { R.id.z1, R.id.z2, R.id.z3, R.id.z4, R.id.z5, R.id.z6 };
     private static final int[] KREISE = { R.id.k1, R.id.k2, R.id.k3, R.id.k4, R.id.k5, R.id.k6 };
@@ -63,6 +63,7 @@ public class Widget extends AppWidgetProvider {
         c.getSharedPreferences("widget", 0).edit().putString("daten", json).apply();
         neu(c);
         Kachel.alle(c);
+        Notizen.alle(c);
     }
 
     @Override public void onUpdate(Context c, AppWidgetManager m, int[] ids) { for (int id : ids) zeige(c, m, id); }
@@ -137,8 +138,10 @@ public class Widget extends AppWidgetProvider {
         Intent i = new Intent(c, Widget.class).setAction(HAKEN).setData(Uri.fromParts("haken", k, null)).putExtra(KEY, k);
         return PendingIntent.getBroadcast(c, 0, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
-    static PendingIntent oeffne(Context c, int nr, String ziel) {
-        Intent i = new Intent(c, MainActivity.class).putExtra(ZIEL, ziel).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+    static PendingIntent oeffne(Context c, int nr, String ziel) { return oeffne(c, nr, ziel, null); }
+    /** notiz: "neu" oder Notiz/Kachel, sonst null */
+    static PendingIntent oeffne(Context c, int nr, String ziel, String notiz) {
+        Intent i = new Intent(c, MainActivity.class).putExtra(ZIEL, ziel).putExtra(NOTIZ, notiz).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         return PendingIntent.getActivity(c, nr, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 }

@@ -56,6 +56,6 @@ $('book').addEventListener('input',e=>{const t=e.target,m=bk.m;if(turn)return;if
 {let p=null;$('book').addEventListener('touchstart',e=>{p=e.touches.length===1?[e.touches[0].clientX,e.touches[0].clientY,Date.now()]:null},{passive:true});$('book').addEventListener('touchend',e=>{if(!p)return;const t=e.changedTouches[0],x=t.clientX-p[0],y=t.clientY-p[1],d=Date.now()-p[2];p=null;if(Math.abs(x)>55&&Math.abs(x)>2*Math.abs(y)&&d<700)blatt(x<0?1:-1)},{passive:true})}
 addEventListener('keydown',e=>{if(view!=='achtsamkeit'||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||document.querySelector('dialog[open]'))return;if(e.key==='ArrowRight')blatt(1);if(e.key==='ArrowLeft')blatt(-1)});
 addEventListener('resize',()=>view==='achtsamkeit'&&draw());
-const leave=()=>{alles();if(view==='routinen'){rm2=null;rkey2='';$('rst').textContent=''}if(view==='zyklus'){zm='';zkey='';$('zst2').textContent=''}if(view==='achtsamkeit'){clearTimeout(bt);bk={m:jetzt(),s:1,o:false};bkey='';$('bst').textContent=''}};
+const leave=()=>{alles();nballes();if(view==='routinen'){rm2=null;rkey2='';$('rst').textContent=''}if(view==='zyklus'){zm='';zkey='';$('zst2').textContent=''}if(view==='achtsamkeit'){clearTimeout(bt);bk={m:jetzt(),s:1,o:false};bkey='';$('bst').textContent=''}};
 const drafts=()=>({d:DR,bk,rm2}),restore=x=>{if(!x)return;for(const n in DR)Object.assign(DR[n],x.d?.[n]);if(x.bk)bk=x.bk;rm2=x.rm2||null;setTimeout(alles,4000)};
 Object.assign(A,{rwo(b){rwo(add(rm2,7*b.dataset.n))},blatt(b){blatt(+b.dataset.n)},auf(){clearTimeout(bt);blatt(1)}});

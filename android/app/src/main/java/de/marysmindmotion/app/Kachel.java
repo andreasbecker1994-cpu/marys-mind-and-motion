@@ -25,7 +25,7 @@ public class Kachel extends AppWidgetProvider {
     public static class Zykluszeit extends Kachel { }
     public static class Reflexion extends Kachel { }
     public static class Alles extends Kachel { }
-    static final Class<?>[] ALLE = { Widget.class, Alles.class, Training.class, Meditation.class, Ernaehrung.class, Zykluszeit.class, Reflexion.class };
+    static final Class<?>[] ALLE = { Widget.class, Alles.class, Training.class, Meditation.class, Ernaehrung.class, Zykluszeit.class, Reflexion.class, Notizen.class };
 
     /** Ansicht in der App, Name, Zeichnung, Papiergrund */
     private static final Object[][] ART = {
@@ -43,7 +43,7 @@ public class Kachel extends AppWidgetProvider {
     static void alle(Context c) {
         AppWidgetManager m = AppWidgetManager.getInstance(c);
         String j = c.getSharedPreferences("widget", 0).getString("daten", null);
-        for (Class<?> k : ALLE) if (k != Widget.class) for (int id : m.getAppWidgetIds(new ComponentName(c, k))) m.updateAppWidget(id, bild(c, k, j, LocalDateTime.now()));
+        for (Class<?> k : ALLE) if (k != Widget.class && k != Notizen.class) for (int id : m.getAppWidgetIds(new ComponentName(c, k))) m.updateAppWidget(id, bild(c, k, j, LocalDateTime.now()));
     }
     /** Bittet den Startbildschirm, das Widget abzulegen. false = der Startbildschirm kann das nicht. */
     static boolean anheften(Context c, String name) {

@@ -18,7 +18,7 @@ public class MainActivity extends Activity {
     private static final String SEITE = "https://andreasbecker1994-cpu.github.io/marys-mind-and-motion/";
     private WebView web;
     private Stand stand;
-    private volatile String empfang = "";
+    private volatile String empfang = "", notiz = "";
     private TextToSpeech tts;
     private boolean ttsBereit;
     private ValueCallback<Uri[]> wahl;
@@ -31,7 +31,7 @@ public class MainActivity extends Activity {
         InputStream liste = null;
         try { liste = getAssets().open("stand.json"); } catch (IOException ignored) { }
         stand = new Stand(new java.io.File(getFilesDir(), "stand"), liste);
-        if (b == null) { empfange(getIntent()); new Thread(() -> stand.hole(SEITE)).start(); }
+        if (b == null) { empfange(getIntent()); notiz = notiz(getIntent()); new Thread(() -> stand.hole(SEITE)).start(); }
         web = new WebView(this);
         web.setBackgroundColor(getColor(R.color.grund));
         WebSettings s = web.getSettings();
@@ -71,7 +71,12 @@ public class MainActivity extends Activity {
     /** Vom Widget aus: gleich die passende Ansicht. Nur diese sind erlaubt. */
     private static String ziel(Intent i) {
         String z = i == null ? null : i.getStringExtra(Widget.ZIEL);
-        return z != null && z.matches("dienst|aufgaben|training|meditation|ernaehrung|zyklus|reflexion") ? z : null;
+        return z != null && z.matches("dienst|aufgaben|training|meditation|ernaehrung|zyklus|reflexion|notizen") ? z : null;
+    }
+    /** Vom Notizen-Widget: "neu" oder Notiz/Kachel, sonst leer */
+    private static String notiz(Intent i) {
+        String z = i == null ? null : i.getStringExtra(Widget.NOTIZ);
+        return z != null && z.matches("neu|[A-Za-z0-9]{1,60}/[A-Za-z0-9]{0,60}") ? z : "";
     }
     /** Einträge aus der Chrome-Fassung. Übernommen werden sie erst, wenn man in der App zustimmt. */
     private void empfange(Intent i) {
@@ -86,8 +91,9 @@ public class MainActivity extends Activity {
         super.onNewIntent(i);
         empfange(i);
         if (!empfang.isEmpty()) web.evaluateJavascript("window.empfang&&empfang()", null);
-        String z = ziel(i);
-        if (z != null) web.evaluateJavascript("document.querySelectorAll('dialog[open]').forEach(d=>d.close());go('" + z + "');scrollTo(0,0)", null);
+        String z = ziel(i), n = notiz(i);
+        if (!n.isEmpty()) web.evaluateJavascript("window.notizAuf&&notizAuf(...'" + n + "'.split('/'))", null);
+        else if (z != null) web.evaluateJavascript("document.querySelectorAll('dialog[open]').forEach(d=>d.close());go('" + z + "');scrollTo(0,0)", null);
     }
 
     @Override protected void onActivityResult(int n, int ok, Intent d) {
@@ -127,6 +133,7 @@ public class MainActivity extends Activity {
         @JavascriptInterface public String erledigt() { return Widget.fertig(getApplicationContext()); }
         @JavascriptInterface public void uebernommen(String json) { Widget.uebernommen(getApplicationContext(), json); }
         @JavascriptInterface public boolean anheften(String name) { return Kachel.anheften(getApplicationContext(), name); }
+        @JavascriptInterface public String notiz() { String d = notiz; notiz = ""; return d; }
         @JavascriptInterface public String holen() { String d = empfang; empfang = ""; return d; }
         @JavascriptInterface public void still() { if (ttsBereit) tts.stop(); }
         @JavascriptInterface public void wach(boolean an) {

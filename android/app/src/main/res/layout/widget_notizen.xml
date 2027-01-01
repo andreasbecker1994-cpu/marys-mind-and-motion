@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notizen: Kopfzeile mit Plus, darunter bis zu vier Reihen farbiger Kacheln (widget_notiz.xml) -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/widget_grund" android:clipToOutline="true" android:theme="@android:style/Theme.DeviceDefault.Light">
+    <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:src="@drawable/widget_see" android:importantForAccessibility="no" />
+    <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/widget_schein" android:importantForAccessibility="no" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:paddingHorizontal="8dp" android:paddingBottom="8dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="46dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="6dp">
+            <ImageView android:layout_width="50dp" android:layout_height="34dp" android:layout_marginEnd="6dp" android:scaleType="fitCenter" android:src="@drawable/widget_m_notiz" android:importantForAccessibility="no" />
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/widget_notizen" android:fontFamily="serif" android:textStyle="bold" android:textColor="#2B1B15" android:textSize="19sp" android:maxLines="1" android:ellipsize="end" />
+            <ImageView android:id="@+id/neu" android:layout_width="46dp" android:layout_height="46dp" android:scaleType="center" android:src="@drawable/widget_plus" android:contentDescription="Neue Notiz" />
+        </LinearLayout>
+        <TextView android:id="@+id/leer" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_margin="4dp" android:background="@drawable/widget_karte" android:gravity="center" android:padding="10dp" android:text="Deine Notizen" android:textColor="#2B1B15" android:textSize="14sp" />
+        <LinearLayout android:id="@+id/r1" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal" android:baselineAligned="false" android:visibility="gone" />
+        <LinearLayout android:id="@+id/r2" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal" android:baselineAligned="false" android:visibility="gone" />
+        <LinearLayout android:id="@+id/r3" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal" android:baselineAligned="false" android:visibility="gone" />
+        <LinearLayout android:id="@+id/r4" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal" android:baselineAligned="false" android:visibility="gone" />
+    </LinearLayout>
+</FrameLayout>

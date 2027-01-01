@@ -1,6 +1,6 @@
 /* Übergänge zwischen den Bereichen. gehe(b) ersetzt go() beim Antippen: Kacheln fliegen heran, das Tagebuch schlägt sich auf, ein Weg wird gegangen.
    Bei reduzierter Bewegung und bei allen anderen Knöpfen wechselt die Ansicht sofort. */
-const FX={meditation:'tief',zyklus:'zoom',reflexion:'zoom',rueckblick:'flug',tagebuch:'buch',routinen:'gang',achtsamkeit:'gang'};
+const FX={meditation:'tief',zyklus:'zoom',reflexion:'zoom',notizen:'zoom',rueckblick:'flug',tagebuch:'buch',routinen:'gang',achtsamkeit:'gang'};
 let fxz=0;
 const fxAus=ms=>{clearTimeout(fxz);fxz=setTimeout(()=>{fxz=0;document.querySelectorAll('.fxk,.bu').forEach(e=>e.remove());document.querySelector('.spaet')?.classList.remove('spaet')},ms)};
 const fxKopie=b=>{const r=b.getBoundingClientRect(),c=b.cloneNode(true);c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));c.removeAttribute('data-v');c.setAttribute('aria-hidden','true');c.tabIndex=-1;c.classList.add('fxk');Object.assign(c.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});document.body.append(c);return[c,r]};
@@ -26,4 +26,4 @@ gang(b,v){const l=b.matches('.wl'),w=$('wege');w.querySelector('img').animate([{
 const a=$('buchs').animate([{opacity:1},{opacity:1,offset:.55},{opacity:0}],{duration:760,fill:'forwards'});fxAus(1300);setTimeout(()=>{if(view==='tagebuch'){go(v);scrollTo(0,0);$('v-'+v).animate([{opacity:0,transform:'scale(.93)'},{opacity:1,transform:'none'}],{duration:480,easing:'ease-out'})}w.querySelector('img').getAnimations().forEach(x=>x.cancel());t.forEach(x=>x.cancel());a.cancel()},740)}};
 const gehe=b=>{const v=b.dataset.v,f=b.matches('.tile,.weg')&&b.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches?FX[v]:'';if(!f){go(v);scrollTo(0,0);return}if(fxz)return;FN[f](b,v)};
 /* Bilder vorab holen, damit Buch und Figuren ohne Lücke erscheinen */
-const vorab=n=>n.forEach(x=>{new Image().src=x+'.webp'});setTimeout(()=>vorab(['s-gipfel','s-see','m-zeit','m-reflex','wege','g-essen','g-train','g-medi','g-zeit','g-reflex','f-papier','f-konfetti','f-avocado','f-sofa','f-kartoffel','f-stange','f-faultier']),6500);
+const vorab=n=>n.forEach(x=>{new Image().src=x+'.webp'});setTimeout(()=>vorab(['s-gipfel','s-see','m-zeit','m-reflex','m-notiz','wege','g-essen','g-train','g-medi','g-zeit','g-reflex','f-papier','f-konfetti','f-avocado','f-sofa','f-kartoffel','f-stange','f-faultier']),6500);
